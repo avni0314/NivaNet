@@ -1,0 +1,33 @@
+NivaNet is an environmental gamification platform that transforms invisible digital carbon footprints into living wildlife ecosystems, motivating sustainable behavior through emotional connection and measurable impact.
+
+The Problem
+
+Digital activity contributes 4% of global CO2 emissions, with the average person producing 414kg annually just from internet use. Yet 70% of people are unaware of this impact because it remains invisible, leading to unchecked online habits without accountability or motivation to change.
+
+Our Solution
+
+NivaNet makes digital carbon visible through a Wildlife Dashboard that responds to user choices. A browser extension tracks carbon from streaming, browsing, and downloads, converting it into a karma score that shapes a personal ecosystem’s health and biodiversity.
+
+How It Works
+
+The ecosystem evolves across six stages tied to karma levels. Low scores (0–200) reveal barren deserts with dead trees. Mid-scores bring patches of grass and insects (200–500), then butterflies and birds (500–1000). Higher levels show forests with squirrels and rabbits (1000–2000), thriving habitats with deer and foxes (2000–3000), and at 3000+, lush paradises with rare animals like peacocks and tigers.
+
+Users boost karma through photo-verified eco-missions. Walking instead of driving earns 75 coins with destination photos. Trash pickup requires before-and-after images for 100 coins. Small acts like turning off lights earn 5 coins via selfies. AI verifies submissions, while community reporting reduces fraud.
+
+Real Impact
+
+Coins translate into tangible outcomes through NGO partnerships. For example, 100 coins plant a tree, 200 remove 1kg of ocean plastic, and 500 provide a day of solar power in rural areas. Every redemption comes with impact reports including photos and GPS proof.
+
+The platform also supports community crowdfunding, where users propose local projects like cleanups, gardens, or renewable installations and receive coin-based backing from peers.
+
+Technology
+
+The system is built with React.js for animations, Node.js backend for API management, and MongoDB for storage. The browser extension calculates footprints using environmental APIs, while OpenAI Vision API verifies photos. Real-time karma updates are powered by Socket.io for immediate visual feedback.
+
+Target Impact
+
+NivaNet serves eco-conscious millennials, sustainability-focused companies, and educational institutions. In its first year, it aims to cut user digital carbon by 25%, plant 50,000 trees, and raise $500,000 for conservation.
+
+Vision
+
+By blending emotional storytelling, practical carbon tracking, achievable missions, and transparent results, NivaNet turns abstract responsibility into engaging daily practice. It fosters measurable impact while building a global community of environmentally conscious digital citizens.

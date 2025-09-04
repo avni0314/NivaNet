@@ -1,0 +1,927 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NivaNet - Transform Your Digital Footprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "var(--font-sans)"],
+                    heading: ["Poppins", "var(--font-heading)"],
+                },
+                animation: {
+                    'fade-in': 'fadeIn 0.5s ease-in-out',
+                    'slide-up': 'slideUp 0.3s ease-out',
+                    'pulse-gentle': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                }
+            }
+        }
+    };
+    </script>
+
+    <style>
+        :root {
+            --radius: 0.75rem;
+            --background: hsl(95 20% 97%);
+            --foreground: hsl(95 10% 15%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(95 10% 15%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(95 10% 15%);
+            --primary: hsl(95 60% 35%);
+            --primary-foreground: hsl(0 0% 98%);
+            --secondary: hsl(30 40% 60%);
+            --secondary-foreground: hsl(30 20% 20%);
+            --muted: hsl(95 20% 92%);
+            --muted-foreground: hsl(95 10% 45%);
+            --accent: hsl(45 90% 60%);
+            --accent-foreground: hsl(45 20% 20%);
+            --destructive: hsl(0 60% 50%);
+            --destructive-foreground: hsl(0 0% 98%);
+            --border: hsl(95 20% 85%);
+            --input: hsl(95 20% 90%);
+            --ring: hsl(95 60% 35%);
+        }
+
+        .dark {
+            --background: hsl(95 15% 8%);
+            --foreground: hsl(95 10% 85%);
+            --card: hsl(95 15% 12%);
+            --card-foreground: hsl(95 10% 85%);
+            --popover: hsl(95 15% 12%);
+            --popover-foreground: hsl(95 10% 85%);
+            --primary: hsl(95 50% 45%);
+            --primary-foreground: hsl(0 0% 5%);
+            --secondary: hsl(30 30% 40%);
+            --secondary-foreground: hsl(30 10% 80%);
+            --muted: hsl(95 15% 15%);
+            --muted-foreground: hsl(95 10% 55%);
+            --accent: hsl(45 80% 65%);
+            --accent-foreground: hsl(45 10% 15%);
+            --destructive: hsl(0 50% 45%);
+            --destructive-foreground: hsl(0 0% 95%);
+            --border: hsl(95 15% 20%);
+            --input: hsl(95 15% 18%);
+            --ring: hsl(95 50% 45%);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .ecosystem-stage {
+            transition: all 0.8s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            min-height: 300px;
+        }
+
+        .ecosystem-desert {
+            background-image: linear-gradient(45deg, hsl(30 60% 80%), hsl(25 40% 75%));
+        }
+
+        .ecosystem-growing {
+            background-image: linear-gradient(45deg, hsl(95 30% 85%), hsl(90 25% 80%));
+        }
+
+        .ecosystem-flourishing {
+            background-image: linear-gradient(45deg, hsl(95 50% 70%), hsl(90 45% 65%));
+        }
+
+        .ecosystem-thriving {
+            background-image: linear-gradient(45deg, hsl(95 60% 60%), hsl(90 55% 55%));
+        }
+
+        .ecosystem-paradise {
+            background-image: linear-gradient(45deg, hsl(95 70% 50%), hsl(180 60% 65%));
+        }
+
+        .glassmorphism {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .karma-glow {
+            box-shadow: 0 0 20px rgba(var(--primary), 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <!-- @COMPONENT: Navigation [fixed navigation with logo, user menu, karma display] -->
+    <nav class="fixed top-0 w-full z-50 glassmorphism border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-leaf text-2xl text-primary"></i>
+                        <span class="text-xl font-heading font-bold text-primary">NivaNet</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#dashboard" class="text-foreground hover:text-primary transition-colors">Dashboard</a>
+                    <a href="#missions" class="text-foreground hover:text-primary transition-colors">Missions</a>
+                    <a href="#community" class="text-foreground hover:text-primary transition-colors">Community</a>
+                    <a href="#impact" class="text-foreground hover:text-primary transition-colors">Impact</a>
+                </div>
+
+                <!-- Karma Display -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 bg-accent/10 px-3 py-1 rounded-full">
+                        <i class="fas fa-coins text-accent"></i>
+                        <span class="font-semibold" data-bind="user.karma">1,247</span>
+                        <span class="text-sm text-muted-foreground">Karma</span>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2">
+                        <!-- @STATE: userMenuOpen:boolean = false -->
+                        <button class="w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center" data-event="click:toggleUserMenu">
+                            <i class="fas fa-user text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: MainContent [main application layout] -->
+    <main class="pt-16 pb-8">
+        
+        <!-- @COMPONENT: WildlifeDashboard [main ecosystem visualization] -->
+        <section id="dashboard" class="relative overflow-hidden">
+            <!-- Ecosystem Background -->
+            <div class="ecosystem-stage ecosystem-thriving relative min-h-[500px] flex items-center justify-center">
+                <!-- Ecosystem Overlay Content -->
+                <div class="absolute inset-0 bg-black/20"></div>
+                
+                <!-- Wildlife Elements -->
+                <!-- A lush forest ecosystem with diverse wildlife and vibrant nature -->
+                <div class="relative z-10 text-center text-white p-8">
+                    <h1 class="text-4xl md:text-6xl font-heading font-bold mb-4 animate-fade-in">
+                        Your Digital Forest
+                    </h1>
+                    <p class="text-lg md:text-xl mb-6 opacity-90">
+                        Level 4: Thriving Habitat - Home to <span data-bind="ecosystem.animalCount">47</span> species
+                    </p>
+                    
+                    <!-- Karma Progress -->
+                    <div class="max-w-md mx-auto">
+                        <div class="bg-white/20 rounded-full h-4 overflow-hidden">
+                            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 65%"></div>
+                        </div>
+                        <div class="flex justify-between text-sm mt-2">
+                            <span>2,000</span>
+                            <span class="font-semibold">Next: Paradise (3,000)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Wildlife Icons -->
+                <div class="absolute top-20 left-20 animate-pulse-gentle">
+                    <i class="fas fa-dove text-2xl text-white/70"></i>
+                </div>
+                <div class="absolute top-40 right-32 animate-pulse-gentle" style="animation-delay: 1s;">
+                    <i class="fas fa-fish text-xl text-blue-300/70"></i>
+                </div>
+                <div class="absolute bottom-32 left-1/4 animate-pulse-gentle" style="animation-delay: 2s;">
+                    <i class="fas fa-paw text-lg text-white/70"></i>
+                </div>
+            </div>
+
+            <!-- Impact Stats Overlay -->
+            <div class="absolute bottom-8 left-8 right-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="bg-white/90 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-primary" data-bind="stats.treesPlanted">234</div>
+                        <div class="text-sm text-muted-foreground">Trees Planted</div>
+                    </div>
+                    <div class="bg-white/90 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-primary" data-bind="stats.carbonSaved">1.2t</div>
+                        <div class="text-sm text-muted-foreground">CO₂ Saved</div>
+                    </div>
+                    <div class="bg-white/90 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-primary" data-bind="stats.plasticRemoved">45kg</div>
+                        <div class="text-sm text-muted-foreground">Plastic Removed</div>
+                    </div>
+                    <div class="bg-white/90 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-primary" data-bind="stats.solarHours">890h</div>
+                        <div class="text-sm text-muted-foreground">Solar Powered</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: WildlifeDashboard -->
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- @COMPONENT: MissionHub [daily missions and challenges] -->
+            <section id="missions" class="py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-heading font-bold text-foreground mb-4">Daily Eco-Missions</h2>
+                    <p class="text-muted-foreground max-w-2xl mx-auto">
+                        Complete photo-verified missions to earn karma and grow your ecosystem
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Mission Card 1 -->
+                    <div class="mission-card bg-card border border-border rounded-lg overflow-hidden shadow-sm">
+                        <!-- A person walking on a scenic nature trail with trees -->
+                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Person walking on nature trail" class="w-full h-48 object-cover" data-mock-image="true" />
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-card-foreground">Walk Instead of Drive</h3>
+                                <div class="flex items-center text-accent">
+                                    <i class="fas fa-coins mr-1"></i>
+                                    <span class="font-bold">75</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-muted-foreground mb-4">
+                                Choose walking or cycling for trips under 2km. Upload destination photo to verify.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
+                                    <i class="fas fa-walking mr-1"></i>
+                                    Transportation
+                                </span>
+                                <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors" data-event="click:startMission">
+                                    Start Mission
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mission Card 2 -->
+                    <div class="mission-card bg-card border border-border rounded-lg overflow-hidden shadow-sm">
+                        <!-- Hands picking up plastic bottles from beach sand -->
+                        <img src="https://pixabay.com/get/g61c33549e054f154026ff230b14c9d6e38941bec6b411cda32ed45b037d994bd8a90a0b2b73a6bb480e8a30d4185a2d2c8b0abf717133c52dea4179178a755a1_1280.jpg" alt="Hands collecting plastic waste from beach" class="w-full h-48 object-cover" data-mock-image="true" />
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-card-foreground">Beach Cleanup</h3>
+                                <div class="flex items-center text-accent">
+                                    <i class="fas fa-coins mr-1"></i>
+                                    <span class="font-bold">100</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-muted-foreground mb-4">
+                                Collect trash from any outdoor area. Upload before and after photos for verification.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">
+                                    <i class="fas fa-recycle mr-1"></i>
+                                    Cleanup
+                                </span>
+                                <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors" data-event="click:startMission">
+                                    Start Mission
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mission Card 3 -->
+                    <div class="mission-card bg-card border border-border rounded-lg overflow-hidden shadow-sm">
+                        <!-- LED light bulb glowing in a modern home setting -->
+                        <img src="https://images.unsplash.com/photo-1524230659092-07f99a75c013?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Energy efficient LED bulb in modern home" class="w-full h-48 object-cover" data-mock-image="true" />
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-card-foreground">Energy Conservation</h3>
+                                <div class="flex items-center text-accent">
+                                    <i class="fas fa-coins mr-1"></i>
+                                    <span class="font-bold">25</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-muted-foreground mb-4">
+                                Turn off unused lights and electronics. Take a selfie with the switched-off device.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs bg-accent/10 text-accent-foreground px-2 py-1 rounded-full">
+                                    <i class="fas fa-bolt mr-1"></i>
+                                    Energy
+                                </span>
+                                <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors" data-event="click:startMission">
+                                    Start Mission
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Upload Modal Trigger -->
+                <div class="text-center mt-8">
+                    <button class="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg font-medium hover:bg-secondary/90 transition-colors" data-event="click:openMissionModal">
+                        <i class="fas fa-camera mr-2"></i>
+                        Submit Mission
+                    </button>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: MissionHub -->
+
+            <!-- @COMPONENT: PersonalStats [user progress and ecosystem details] -->
+            <section class="py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- Ecosystem Evolution Chart -->
+                    <div class="bg-card border border-border rounded-lg p-6">
+                        <h3 class="text-xl font-heading font-semibold mb-6">Ecosystem Evolution</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-destructive/10 rounded-lg border-l-4 border-destructive/30">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-skull text-destructive"></i>
+                                    <span class="text-sm font-medium">Desert (0-200)</span>
+                                </div>
+                                <span class="text-xs text-muted-foreground">Barren wasteland</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-muted rounded-lg border-l-4 border-muted-foreground/30">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-seedling text-muted-foreground"></i>
+                                    <span class="text-sm font-medium">Growing (200-500)</span>
+                                </div>
+                                <span class="text-xs text-muted-foreground">Grass & insects</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-secondary/10 rounded-lg border-l-4 border-secondary/30">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-butterfly text-secondary"></i>
+                                    <span class="text-sm font-medium">Flourishing (500-1000)</span>
+                                </div>
+                                <span class="text-xs text-muted-foreground">Butterflies & birds</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-primary/20 rounded-lg border-l-4 border-primary karma-glow">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-tree text-primary"></i>
+                                    <span class="text-sm font-medium">Thriving (1000-2000)</span>
+                                </div>
+                                <span class="text-xs text-foreground">Current Level</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-muted rounded-lg border-l-4 border-muted-foreground/30">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-deer text-muted-foreground"></i>
+                                    <span class="text-sm font-medium">Abundant (2000-3000)</span>
+                                </div>
+                                <span class="text-xs text-muted-foreground">Deer & foxes</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-muted rounded-lg border-l-4 border-muted-foreground/30">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-crown text-muted-foreground"></i>
+                                    <span class="text-sm font-medium">Paradise (3000+)</span>
+                                </div>
+                                <span class="text-xs text-muted-foreground">Exotic wildlife</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carbon Tracking -->
+                    <div class="bg-card border border-border rounded-lg p-6">
+                        <h3 class="text-xl font-heading font-semibold mb-6">Digital Carbon Tracking</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Today's Usage -->
+                            <div class="bg-muted rounded-lg p-4">
+                                <h4 class="font-medium mb-3">Today's Digital Carbon</h4>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-primary" data-bind="carbon.today">1.2kg</span>
+                                    <div class="text-right">
+                                        <div class="text-sm text-muted-foreground">vs. yesterday</div>
+                                        <div class="text-sm font-medium text-primary">-15% <i class="fas fa-arrow-down ml-1"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Weekly Breakdown -->
+                            <div>
+                                <h4 class="font-medium mb-3">This Week's Activity</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fas fa-video text-muted-foreground"></i>
+                                            <span class="text-sm">Video Streaming</span>
+                                        </div>
+                                        <span class="text-sm font-medium" data-bind="carbon.streaming">3.2kg</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fas fa-globe text-muted-foreground"></i>
+                                            <span class="text-sm">Web Browsing</span>
+                                        </div>
+                                        <span class="text-sm font-medium" data-bind="carbon.browsing">1.8kg</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fas fa-download text-muted-foreground"></i>
+                                            <span class="text-sm">Downloads</span>
+                                        </div>
+                                        <span class="text-sm font-medium" data-bind="carbon.downloads">0.9kg</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Carbon Offset Progress -->
+                            <div>
+                                <h4 class="font-medium mb-3">Carbon Offset Progress</h4>
+                                <div class="bg-muted rounded-full h-3 overflow-hidden">
+                                    <div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 78%"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-muted-foreground mt-2">
+                                    <span>78% offset this month</span>
+                                    <span data-bind="carbon.offsetRemaining">1.1kg remaining</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: PersonalStats -->
+
+            <!-- @COMPONENT: CommunityBoard [social features and shared missions] -->
+            <section id="community" class="py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-heading font-bold text-foreground mb-4">Community Impact</h2>
+                    <p class="text-muted-foreground max-w-2xl mx-auto">
+                        Join forces with other eco-warriors around the globe
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Global Stats -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-card border border-border rounded-lg p-6 mb-6">
+                            <h3 class="text-lg font-semibold mb-4">Global Community Impact</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-primary" data-bind="global.users">12,847</div>
+                                    <div class="text-sm text-muted-foreground">Active Users</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-primary" data-bind="global.trees">2.3M</div>
+                                    <div class="text-sm text-muted-foreground">Trees Planted</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-primary" data-bind="global.carbon">847t</div>
+                                    <div class="text-sm text-muted-foreground">Carbon Offset</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-primary" data-bind="global.missions">45,892</div>
+                                    <div class="text-sm text-muted-foreground">Missions Complete</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Community Activity -->
+                        <div class="bg-card border border-border rounded-lg p-6">
+                            <h3 class="text-lg font-semibold mb-4">Recent Community Activity</h3>
+                            <div class="space-y-4">
+                                <!-- @MAP: communityActivity.map(activity => ( -->
+                                <div class="flex items-center space-x-4 p-3 bg-muted rounded-lg" data-mock="true">
+                                    <div class="w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-sm" data-bind="activity.user">Sarah Chen</div>
+                                        <div class="text-xs text-muted-foreground" data-bind="activity.action">completed Beach Cleanup mission</div>
+                                    </div>
+                                    <div class="text-xs text-muted-foreground" data-bind="activity.time">2 hours ago</div>
+                                </div>
+
+                                <div class="flex items-center space-x-4 p-3 bg-muted rounded-lg" data-mock="true">
+                                    <div class="w-10 h-10 bg-secondary text-secondary-foreground rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-sm" data-bind="activity.user">Marcus Johnson</div>
+                                        <div class="text-xs text-muted-foreground" data-bind="activity.action">reached Paradise level ecosystem</div>
+                                    </div>
+                                    <div class="text-xs text-muted-foreground" data-bind="activity.time">5 hours ago</div>
+                                </div>
+
+                                <div class="flex items-center space-x-4 p-3 bg-muted rounded-lg" data-mock="true">
+                                    <div class="w-10 h-10 bg-accent text-accent-foreground rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-sm" data-bind="activity.user">Local School Group</div>
+                                        <div class="text-xs text-muted-foreground" data-bind="activity.action">funded 50 tree plantings in Costa Rica</div>
+                                    </div>
+                                    <div class="text-xs text-muted-foreground" data-bind="activity.time">1 day ago</div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div class="bg-card border border-border rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Top Eco-Warriors</h3>
+                        <div class="space-y-3">
+                            <!-- @MAP: leaderboard.map((user, index) => ( -->
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-6 h-6 bg-accent text-accent-foreground rounded-full flex items-center justify-center text-xs font-bold">1</div>
+                                    <div>
+                                        <div class="font-medium text-sm" data-bind="user.name">Alex Rivera</div>
+                                        <div class="text-xs text-muted-foreground">Paradise Level</div>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-primary" data-bind="user.karma">4,892</span>
+                            </div>
+
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-6 h-6 bg-muted text-muted-foreground rounded-full flex items-center justify-center text-xs font-bold">2</div>
+                                    <div>
+                                        <div class="font-medium text-sm" data-bind="user.name">Emma Watson</div>
+                                        <div class="text-xs text-muted-foreground">Abundant Level</div>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-primary" data-bind="user.karma">2,654</span>
+                            </div>
+
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-6 h-6 bg-muted text-muted-foreground rounded-full flex items-center justify-center text-xs font-bold">3</div>
+                                    <div>
+                                        <div class="font-medium text-sm" data-bind="user.name">David Park</div>
+                                        <div class="text-xs text-muted-foreground">Thriving Level</div>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-primary" data-bind="user.karma">1,987</span>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-primary/10 p-3 rounded-lg border" data-mock="true">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-6 h-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-xs font-bold">8</div>
+                                    <div>
+                                        <div class="font-medium text-sm">You</div>
+                                        <div class="text-xs text-muted-foreground">Thriving Level</div>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-primary">1,247</span>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: PersonalStats -->
+
+            <!-- @COMPONENT: ImpactVisualization [real world impact tracking] -->
+            <section id="impact" class="py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-heading font-bold text-foreground mb-4">Your Real-World Impact</h2>
+                    <p class="text-muted-foreground max-w-2xl mx-auto">
+                        See exactly how your karma translates into tangible environmental benefits
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-card border border-border rounded-lg p-6 text-center">
+                        <!-- Aerial view of newly planted trees in organized rows -->
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Aerial view of tree plantation" class="w-full h-32 object-cover rounded-lg mb-4" data-mock-image="true" />
+                        <div class="text-2xl font-bold text-primary mb-1" data-bind="impact.trees">23</div>
+                        <div class="text-sm text-muted-foreground">Trees You've Planted</div>
+                        <div class="text-xs text-muted-foreground mt-2">Location: Costa Rica</div>
+                    </div>
+
+                    <div class="bg-card border border-border rounded-lg p-6 text-center">
+                        <!-- Ocean cleanup operation with collected plastic waste -->
+                        <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Ocean plastic cleanup operation" class="w-full h-32 object-cover rounded-lg mb-4" data-mock-image="true" />
+                        <div class="text-2xl font-bold text-primary mb-1" data-bind="impact.plastic">12kg</div>
+                        <div class="text-sm text-muted-foreground">Ocean Plastic Removed</div>
+                        <div class="text-xs text-muted-foreground mt-2">Location: Philippines</div>
+                    </div>
+
+                    <div class="bg-card border border-border rounded-lg p-6 text-center">
+                        <!-- Solar panels installed on rural community building -->
+                        <img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Solar panels on rural community building" class="w-full h-32 object-cover rounded-lg mb-4" data-mock-image="true" />
+                        <div class="text-2xl font-bold text-primary mb-1" data-bind="impact.solar">156</div>
+                        <div class="text-sm text-muted-foreground">Days of Solar Power</div>
+                        <div class="text-xs text-muted-foreground mt-2">Location: Kenya</div>
+                    </div>
+
+                    <div class="bg-card border border-border rounded-lg p-6 text-center">
+                        <!-- Wildlife conservation area with protected animals -->
+                        <img src="https://pixabay.com/get/gf5e685ab4cb7a312a91d9c7473c36fc31e42835ef876fe116d192bb45af38ee8ab857dc747baca425289813d59b2d03ea25359cfbf6482b5814572f8eca5cfa4_1280.jpg" alt="Wildlife conservation sanctuary" class="w-full h-32 object-cover rounded-lg mb-4" data-mock-image="true" />
+                        <div class="text-2xl font-bold text-primary mb-1" data-bind="impact.wildlife">0.5</div>
+                        <div class="text-sm text-muted-foreground">Hectares Protected</div>
+                        <div class="text-xs text-muted-foreground mt-2">Location: Madagascar</div>
+                    </div>
+                </div>
+
+                <!-- Recent Impact Reports -->
+                <div class="bg-card border border-border rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4">Latest Impact Reports</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-border rounded-lg p-4" data-mock="true">
+                            <!-- Before and after photos of tree planting project -->
+                            <img src="https://pixabay.com/get/gf6c8eb73d7957e71d7921a81748c9847a0d4c24d6ab9981be58d5da71f2773dfe0fe801f2539c9529d339c00f136025bbb79a759bad57b565221747579e0a28d_1280.jpg" alt="Tree planting project progress" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true" />
+                            <h4 class="font-medium mb-2" data-bind="report.title">Costa Rica Reforestation - Week 12</h4>
+                            <p class="text-sm text-muted-foreground mb-3" data-bind="report.description">
+                                Your contributions helped plant 500 native trees in degraded rainforest areas.
+                            </p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-muted-foreground" data-bind="report.date">March 15, 2024</span>
+                                <span class="text-primary font-medium" data-bind="report.yourContribution">Your share: 23 trees</span>
+                            </div>
+                        </div>
+
+                        <div class="border border-border rounded-lg p-4" data-mock="true">
+                            <!-- Ocean cleanup team with collected plastic debris -->
+                            <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Ocean cleanup team with plastic waste" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true" />
+                            <h4 class="font-medium mb-2" data-bind="report.title">Pacific Cleanup Initiative</h4>
+                            <p class="text-sm text-muted-foreground mb-3" data-bind="report.description">
+                                Community efforts removed 2 tons of plastic from ocean ecosystems this month.
+                            </p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-muted-foreground" data-bind="report.date">March 10, 2024</span>
+                                <span class="text-primary font-medium" data-bind="report.yourContribution">Your share: 12kg</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: CommunityBoard -->
+
+            <!-- @COMPONENT: CoinExchange [karma to impact conversion] -->
+            <section class="py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-heading font-bold text-foreground mb-4">Exchange Your Karma</h2>
+                    <p class="text-muted-foreground max-w-2xl mx-auto">
+                        Convert your earned karma into real environmental impact
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-card border border-border rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-4">🌱</div>
+                        <h3 class="font-semibold mb-2">Plant a Tree</h3>
+                        <p class="text-sm text-muted-foreground mb-4">Support reforestation in vulnerable ecosystems</p>
+                        <div class="flex items-center justify-center space-x-2 mb-4">
+                            <i class="fas fa-coins text-accent"></i>
+                            <span class="font-bold">100 Karma</span>
+                        </div>
+                        <button class="w-full bg-primary text-primary-foreground py-2 rounded-lg hover:bg-primary/90 transition-colors" data-event="click:exchangeKarma">
+                            Exchange Now
+                        </button>
+                    </div>
+
+                    <div class="bg-card border border-border rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-4">🌊</div>
+                        <h3 class="font-semibold mb-2">Ocean Cleanup</h3>
+                        <p class="text-sm text-muted-foreground mb-4">Remove 1kg of plastic from ocean ecosystems</p>
+                        <div class="flex items-center justify-center space-x-2 mb-4">
+                            <i class="fas fa-coins text-accent"></i>
+                            <span class="font-bold">200 Karma</span>
+                        </div>
+                        <button class="w-full bg-primary text-primary-foreground py-2 rounded-lg hover:bg-primary/90 transition-colors" data-event="click:exchangeKarma">
+                            Exchange Now
+                        </button>
+                    </div>
+
+                    <div class="bg-card border border-border rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-4">☀️</div>
+                        <h3 class="font-semibold mb-2">Solar Power</h3>
+                        <p class="text-sm text-muted-foreground mb-4">Provide 1 day of solar energy to rural communities</p>
+                        <div class="flex items-center justify-center space-x-2 mb-4">
+                            <i class="fas fa-coins text-accent"></i>
+                            <span class="font-bold">500 Karma</span>
+                        </div>
+                        <button class="w-full bg-primary text-primary-foreground py-2 rounded-lg hover:bg-primary/90 transition-colors" data-event="click:exchangeKarma">
+                            Exchange Now
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: CoinExchange -->
+
+        </div>
+    </main>
+    <!-- @END_COMPONENT: MainContent -->
+
+    <!-- @COMPONENT: MissionModal [photo upload and submission interface] -->
+    <div id="missionModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4" data-event="click:closeMissionModal">
+        <div class="bg-card rounded-lg max-w-md w-full p-6" data-event="click:stopPropagation">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold">Submit Mission Evidence</h3>
+                <button class="text-muted-foreground hover:text-foreground" data-event="click:closeMissionModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Mission Type</label>
+                    <select class="w-full p-3 border border-input rounded-lg bg-background" data-bind="mission.type">
+                        <option data-mock="true">Walking Instead of Driving</option>
+                        <option data-mock="true">Trash Cleanup</option>
+                        <option data-mock="true">Energy Conservation</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Upload Photo Evidence</label>
+                    <div class="border-2 border-dashed border-border rounded-lg p-8 text-center" data-implementation="Use FileUpload component here">
+                        <i class="fas fa-camera text-3xl text-muted-foreground mb-2"></i>
+                        <p class="text-sm text-muted-foreground">Click to upload or drag & drop</p>
+                        <p class="text-xs text-muted-foreground mt-1">PNG, JPG up to 5MB</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Description (Optional)</label>
+                    <textarea class="w-full p-3 border border-input rounded-lg bg-background resize-none" rows="3" placeholder="Tell us about your eco-activity..." data-bind="mission.description"></textarea>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button type="button" class="flex-1 py-3 border border-border rounded-lg hover:bg-muted transition-colors" data-event="click:closeMissionModal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 bg-primary text-primary-foreground py-3 rounded-lg hover:bg-primary/90 transition-colors" data-event="submit:submitMission">
+                        Submit Mission
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MissionModal -->
+
+    <!-- @COMPONENT: MobileNavigation [bottom navigation for mobile] -->
+    <nav class="fixed bottom-0 w-full bg-card border-t border-border md:hidden z-40">
+        <div class="grid grid-cols-4 h-16">
+            <button class="flex flex-col items-center justify-center space-y-1 text-primary" data-event="click:navigateToSection">
+                <i class="fas fa-tree"></i>
+                <span class="text-xs">Dashboard</span>
+            </button>
+            <button class="flex flex-col items-center justify-center space-y-1 text-muted-foreground hover:text-foreground" data-event="click:navigateToSection">
+                <i class="fas fa-tasks"></i>
+                <span class="text-xs">Missions</span>
+            </button>
+            <button class="flex flex-col items-center justify-center space-y-1 text-muted-foreground hover:text-foreground" data-event="click:navigateToSection">
+                <i class="fas fa-users"></i>
+                <span class="text-xs">Community</span>
+            </button>
+            <button class="flex flex-col items-center justify-center space-y-1 text-muted-foreground hover:text-foreground" data-event="click:navigateToSection">
+                <i class="fas fa-chart-line"></i>
+                <span class="text-xs">Impact</span>
+            </button>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: MobileNavigation -->
+
+    <!-- @COMPONENT: ToastNotifications [feedback system] -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2">
+        <!-- Toast will be dynamically added here -->
+        <div class="bg-primary text-primary-foreground px-4 py-3 rounded-lg shadow-lg animate-slide-up hidden" data-mock="true">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-check-circle"></i>
+                <span class="text-sm font-medium">Mission submitted successfully! +75 karma</span>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ToastNotifications -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Modal functionality
+            const modal = document.getElementById('missionModal');
+            const openModalBtns = document.querySelectorAll('[data-event*="openMissionModal"]');
+            const closeModalBtns = document.querySelectorAll('[data-event*="closeMissionModal"]');
+
+            openModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                });
+            });
+
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                });
+            });
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Simple karma animation on page load
+            const karmaElements = document.querySelectorAll('[data-bind*="karma"]');
+            karmaElements.forEach(el => {
+                const originalValue = parseInt(el.textContent.replace(/,/g, ''));
+                let currentValue = 0;
+                const duration = 1500;
+                const increment = originalValue / (duration / 16);
+
+                const counter = setInterval(() => {
+                    currentValue += increment;
+                    if (currentValue >= originalValue) {
+                        currentValue = originalValue;
+                        clearInterval(counter);
+                    }
+                    el.textContent = Math.floor(currentValue).toLocaleString();
+                }, 16);
+            });
+
+            // Mobile navigation highlight
+            const mobileNavButtons = document.querySelectorAll('[data-event*="navigateToSection"]');
+            mobileNavButtons.forEach((btn, index) => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    mobileNavButtons.forEach(b => {
+                        b.classList.remove('text-primary');
+                        b.classList.add('text-muted-foreground');
+                    });
+                    // Add active class to clicked button
+                    btn.classList.add('text-primary');
+                    btn.classList.remove('text-muted-foreground');
+                    
+                    // Scroll to corresponding section
+                    const sections = ['#dashboard', '#missions', '#community', '#impact'];
+                    const targetSection = document.querySelector(sections[index]);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
